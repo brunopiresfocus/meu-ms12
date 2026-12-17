@@ -27,9 +27,15 @@ Serviço 0000180a-0000-1000-8000-00805f9b34fb
     Hardware: 10000
   00002a28-0000-1000-8000-00805f9b34fb [read]
     Software: (binário ilegível como texto)
+
+Serviço 0000180f-0000-1000-8000-00805f9b34fb
+  00002a19-0000-1000-8000-00805f9b34fb [read, notify]
+    Bateria: 22%
+
+Fim. Serviço que não apareceu aqui: confira no nRF Connect.
 ```
 Observações:
-- O texto colado não terminou em "Fim.": confirmar se faltou alguma linha.
+- Bateria padrão (0x180f / 0x2a19, read + notify): pode ser usada no app sem engenharia reversa.
 - No iPhone o relógio não apareceu no Bluefy: o iPhone mantém a conexão com o relógio mesmo com o XOfit fechado. Para testar no iPhone, é preciso soltar essa conexão antes.
 
 ## Conferência no nRF Connect
