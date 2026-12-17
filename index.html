@@ -42,10 +42,11 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 </style>
 
 <section id="t0">
-<span class="demo">Protótipo · dados de exemplo · sem conexão</span>
+<span class="demo" id="demo">Protótipo · dados de exemplo · sem conexão</span>
 <h1>Meu Relógio</h1>
 <div class="hero"><div class="face f1 cur"><small>QUI 17</small><time>13:23</time><small>♥ 72</small></div>
-<div><b>MS12 do Bruno</b><span>Não conectado<br>Bateria: — (exemplo)</span></div></div>
+<div><b>MS12 do Bruno</b><span><span id="st">Não conectado</span><br><span id="bat">Bateria: —</span></span>
+<button id="con" class="demo" style="display:block;margin-top:8px;color:var(--ac);border-color:var(--ac)">Conectar</button></div></div>
 <h2>Mostradores</h2>
 <div class="gal" id="gal"></div>
 <h2>Ajustes</h2>
@@ -91,13 +92,22 @@ nav button[aria-current=true]{color:var(--ac)}
 <button aria-current="false"><b>◧</b>Mostradores</button>
 <button aria-current="false"><b>♥</b>Saúde</button>
 </nav>
+<script src="js/ms12.js"></script>
 <script>
 const names=['Maré','Aurora','Grande','Grade'];let sel=0,tm;
 const face=i=>`<div class="face f${i+1}">${i==2?'<time>13<br>23</time>':'<small>QUI 17</small><time>13:23</time><small>♥ 72</small>'}</div>`;
 function draw(){for(const id of['gal','grid'])document.getElementById(id).innerHTML=names.map((n,i)=>`<button data-f="${i}" class="${i==sel?'on':''}" aria-pressed="${i==sel}">${face(i)}<span>${n}</span></button>`).join('');document.querySelector('.cur').outerHTML=face(sel).replace('"face','"face cur')}
 function say(t){const m=document.getElementById('msg');m.textContent=t;m.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>m.style.opacity=0,2000)}
+const $=id=>document.getElementById(id);
+async function conectar(){
+if(!navigator.bluetooth)return say('Sem Bluetooth neste navegador. No iPhone, use o Bluefy.');
+$('st').textContent='Conectando…';
+try{await MS12.conectar(p=>$('bat').textContent='Bateria: '+p+'%',()=>{$('st').textContent='Desconectado';$('bat').textContent='Bateria: —';$('con').hidden=false;$('demo').textContent='Protótipo · dados de exemplo · sem conexão'});
+$('st').textContent='Conectado';$('con').hidden=true;$('demo').textContent='Conectado · só a bateria é real, o resto é exemplo'}
+catch(err){$('st').textContent='Não conectado';if(err.name!='NotFoundError')say('Erro: '+err.message)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.f){sel=+b.dataset.f;draw();say('Mostrador '+names[sel]+' selecionado (só na tela)')}
+if(b.id=='con')conectar();
+else if(b.dataset.f){sel=+b.dataset.f;draw();say('Mostrador '+names[sel]+' selecionado (só na tela)')}
 else if(b.getAttribute('role')=='switch')b.setAttribute('aria-checked',b.getAttribute('aria-checked')!='true');
 else if(b.classList.contains('act'))say(b.dataset.m+': ainda sem efeito no relógio');
 else if(b.parentNode.tagName=='NAV'){[...b.parentNode.children].forEach((x,i)=>{x.setAttribute('aria-current',x==b);document.getElementById('t'+i).hidden=x!=b});scrollTo(0,0)}});
