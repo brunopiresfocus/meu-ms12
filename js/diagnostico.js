@@ -9,6 +9,14 @@ const SERVICOS = [
 const TEXTOS = { '2a29': 'Fabricante', '2a24': 'Modelo', '2a25': 'Série', '2a26': 'Firmware', '2a27': 'Hardware', '2a28': 'Software' };
 const saida = document.getElementById('log');
 const log = (t) => (saida.textContent += t + '\n');
+// Texto legível, ou hexadecimal quando o valor é binário.
+const legivel = (dv) => {
+  const bytes = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+  const texto = new TextDecoder().decode(bytes);
+  return /^[\x20-\x7e -ÿ]*$/.test(texto)
+    ? texto
+    : 'hex ' + [...bytes].map((b) => b.toString(16).padStart(2, '0')).join(' ');
+};
 
 document.getElementById('conectar').onclick = async () => {
   saida.textContent = '';
@@ -32,7 +40,7 @@ document.getElementById('conectar').onclick = async () => {
           if (curto === '2a19') {
             log('    Bateria: ' + (await c.readValue()).getUint8(0) + '%');
           } else if (TEXTOS[curto] && c.properties.read) {
-            log('    ' + TEXTOS[curto] + ': ' + new TextDecoder().decode(await c.readValue()));
+            log('    ' + TEXTOS[curto] + ': ' + legivel(await c.readValue()));
           }
         }
       } catch (e) {

@@ -17,12 +17,12 @@ Estilo de app de ajustes de relógio: fundo escuro, galeria de mostradores, list
 
 ## Estado atual
 - `index.html`: protótipo visual, dados de exemplo, sem comunicação com o relógio.
-- `diagnostico.html` + `js/diagnostico.js`: conecta e lista serviços e características (somente leitura). Lê também fabricante/modelo/firmware (0x180a) e desconecta ao terminar. **Ainda não testado no relógio.**
-- `docs/protocolo.md`: modelo para registrar o resultado da etapa 1 (ainda vazio).
-- Protocolo do MS12: **desconhecido**.
+- `diagnostico.html` + `js/diagnostico.js`: conecta e lista serviços e características (somente leitura). Lê também fabricante/modelo/firmware (0x180a), mostra binário em hex e desconecta ao terminar. Testado no PC (Edge/Chrome) em 17/12/2026; no iPhone o relógio não aparece no Bluefy enquanto o iPhone segura a conexão.
+- Publicado em https://brunopiresfocus.github.io/meu-ms12/ (repositório público brunopiresfocus/meu-ms12, Pages no branch `main`).
+- Protocolo do MS12: canal provável **0xff00** (escrita 0xff02, notificação 0xff01), **não confirmado**. Ver `docs/protocolo.md`.
 
 ## Etapas
-1. [ ] Rodar o diagnóstico no Bluefy e salvar o resultado em `docs/protocolo.md`. Conferir os UUIDs também no nRF Connect.
+1. [~] Rodar o diagnóstico e salvar o resultado em `docs/protocolo.md` (feito no PC). Falta conferir os UUIDs no nRF Connect.
 2. [ ] Capturar o tráfego do XOfit (Android com log HCI, ou perfil de log Bluetooth da Apple no iPhone).
 3. [ ] Decodificar comandos: hora, notificação, procurar relógio, alarmes.
 4. [ ] Criar `js/ms12.js` com os comandos e ligar à interface.
